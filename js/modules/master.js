@@ -13,7 +13,7 @@
 window.Modules = window.Modules || {};
 
 (function () {
-  const COA_KELOMPOK = ['Kas', 'Bank', 'Aset', 'Kewajiban', 'Pendapatan', 'Beban'];
+  const COA_KELOMPOK = ['Kas', 'Bank', 'Aset', 'Kewajiban', 'Modal', 'Pendapatan', 'Beban'];
   const SALDO_NORMAL = ['DEBIT', 'KREDIT'];
 
   function esc(str) {
@@ -687,7 +687,7 @@ window.Modules = window.Modules || {};
         ? '<select id="sa-unit" class="form-control form-control-sm">' + buildUnitOptions(selectedUnit, false) + '</select>'
         : '<span class="badge badge-info">Unit: ' + esc(user.kode_unit) + '</span>') +
       '      <select id="sa-filter-kelompok" class="form-control form-control-sm">' +
-      '        <option value="NERACA" selected>Kas, Bank, Aset &amp; Kewajiban</option>' +
+      '        <option value="NERACA" selected>Kas, Bank, Aset, Kewajiban &amp; Modal</option>' +
       '        <option value="ALL">Semua Akun COA</option>' +
       '      </select>' +
       '    </div>' +
@@ -724,7 +724,7 @@ window.Modules = window.Modules || {};
 
       const list = itemsCache.filter(function (item) {
         if (filterMode === 'NERACA') {
-          return ['Kas', 'Bank', 'Aset', 'Kewajiban'].indexOf(item.kelompok) !== -1;
+          return ['Kas', 'Bank', 'Aset', 'Kewajiban', 'Modal'].indexOf(item.kelompok) !== -1;
         }
         return true;
       });

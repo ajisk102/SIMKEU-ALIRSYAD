@@ -229,15 +229,15 @@ window.Modules = window.Modules || {};
 
         if (jns === 'KAS_MASUK') {
           debEl.innerHTML = buildCoaOpts(u, ['Kas']);
-          kreEl.innerHTML = buildCoaOpts(u, ['Pendapatan', 'Kewajiban', 'Aset']);
+          kreEl.innerHTML = buildCoaOpts(u, ['Pendapatan', 'Kewajiban', 'Modal', 'Aset']);
         } else if (jns === 'KAS_KELUAR') {
-          debEl.innerHTML = buildCoaOpts(u, ['Beban', 'Aset', 'Kewajiban']);
+          debEl.innerHTML = buildCoaOpts(u, ['Beban', 'Aset', 'Kewajiban', 'Modal']);
           kreEl.innerHTML = buildCoaOpts(u, ['Kas']);
         } else if (jns === 'BANK_MASUK') {
           debEl.innerHTML = buildCoaOpts(u, ['Bank']);
-          kreEl.innerHTML = buildCoaOpts(u, ['Pendapatan', 'Kewajiban', 'Aset']);
+          kreEl.innerHTML = buildCoaOpts(u, ['Pendapatan', 'Kewajiban', 'Modal', 'Aset']);
         } else {
-          debEl.innerHTML = buildCoaOpts(u, ['Beban', 'Aset', 'Kewajiban']);
+          debEl.innerHTML = buildCoaOpts(u, ['Beban', 'Aset', 'Kewajiban', 'Modal']);
           kreEl.innerHTML = buildCoaOpts(u, ['Bank']);
         }
       }
