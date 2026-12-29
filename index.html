@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIMKEU YSAIC — Sistem Informasi Keuangan Terpadu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ===================================================================== -->
+  <!-- HALAMAN LOGIN                                                         -->
+  <!-- ===================================================================== -->
+  <section id="login-view" class="login-wrapper">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2L2 7l10 5 10-5-10-5z" />
+            <path d="M2 17l10 5 10-5" />
+            <path d="M2 12l10 5 10-5" />
+          </svg>
+        </div>
+        <h1>SIMKEU YSAIC</h1>
+        <p>Sistem Informasi Keuangan Terpadu<br />Yayasan Sosial Al-Irsyad Cilacap</p>
+      </div>
+
+      <div id="login-error" class="alert alert-danger hidden" role="alert"></div>
+
+      <form id="login-form" autocomplete="on">
+        <div class="form-group">
+          <label for="login-username">Username</label>
+          <input
+            type="text"
+            id="login-username"
+            name="username"
+            class="form-control"
+            placeholder="Masukkan username"
+            required
+            autocomplete="username"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <div class="password-input-group">
+            <input
+              type="password"
+              id="login-password"
+              name="password"
+              class="form-control"
+              placeholder="Masukkan password"
+              required
+              autocomplete="current-password"
+            />
+            <button
+              type="button"
+              id="btn-toggle-password"
+              class="btn-icon-toggle"
+              aria-label="Tampilkan atau sembunyikan password"
+              title="Tampilkan/Sembunyikan Password"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" id="btn-login-submit" class="btn btn-primary btn-block">
+          Masuk ke Sistem
+        </button>
+      </form>
+
+      <div class="login-footer">
+        <small>&copy; 2026 Yayasan Sosial Al-Irsyad Cilacap &bull; 12 Unit Terintegrasi</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- KERANGKA UTAMA APLIKASI (DASHBOARD SHELL)                             -->
+  <!-- ===================================================================== -->
+  <div id="app-view" class="app-layout hidden">
+    <!-- Overlay untuk sidebar mobile -->
+    <div id="sidebar-overlay" class="sidebar-overlay hidden"></div>
+
+    <!-- SIDEBAR NAVIGASI -->
+    <aside id="sidebar" class="sidebar" aria-label="Navigasi Utama">
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <div class="brand-logo-sm" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2L2 7l10 5 10-5-10-5z" />
+              <path d="M2 17l10 5 10-5" />
+              <path d="M2 12l10 5 10-5" />
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">SIMKEU YSAIC</div>
+            <div class="brand-subtitle">Keuangan Terpadu</div>
+          </div>
+        </div>
+        <button id="btn-close-sidebar" class="btn-sidebar-close" aria-label="Tutup menu">&times;</button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <ul class="nav-list">
+          <!-- Dashboard -->
+          <li class="nav-item">
+            <a href="#dashboard" class="nav-link active" data-route="dashboard">
+              <span class="nav-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="3" width="7" height="9" rx="1" />
+                  <rect x="14" y="3" width="7" height="5" rx="1" />
+                  <rect x="14" y="12" width="7" height="9" rx="1" />
+                  <rect x="3" y="16" width="7" height="5" rx="1" />
+                </svg>
+              </span>
+              <span class="nav-text">Dashboard</span>
+            </a>
+          </li>
+
+          <!-- Master Data -->
+          <li class="nav-item has-submenu">
+            <button type="button" class="nav-link submenu-toggle" aria-expanded="false">
+              <span class="nav-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <ellipse cx="12" cy="5" rx="9" ry="3" />
+                  <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
+                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+                </svg>
+              </span>
+              <span class="nav-text">Master Data</span>
+              <span class="submenu-arrow">&#9662;</span>
+            </button>
+            <ul class="submenu-list">
+              <li data-role="SUPERADMIN">
+                <a href="#master-unit" class="submenu-link" data-route="master-unit">Master Unit</a>
+              </li>
+              <li>
+                <a href="#master-coa" class="submenu-link" data-route="master-coa">Master Akun (COA)</a>
+              </li>
+              <li data-role="SUPERADMIN">
+                <a href="#master-user" class="submenu-link" data-route="master-user">Master User</a>
+              </li>
+              <li>
+                <a href="#saldo-awal" class="submenu-link" data-route="saldo-awal">Saldo Awal</a>
+              </li>
+            </ul>
+          </li>
+
+          <!-- Anggaran (4 Submenu Utama sesuai PRD v1.1) -->
+          <li class="nav-item has-submenu open">
+            <button type="button" class="nav-link submenu-toggle" aria-expanded="true">
+              <span class="nav-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 1v22" />
+                  <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                </svg>
+              </span>
+              <span class="nav-text">Anggaran</span>
+              <span class="submenu-arrow">&#9662;</span>
+            </button>
+            <ul class="submenu-list">
+              <li>
+                <a href="#anggaran-pendapatan" class="submenu-link" data-route="anggaran-pendapatan">
+                  Input Anggaran Pendapatan
+                </a>
+              </li>
+              <li>
+                <a href="#anggaran-pengeluaran" class="submenu-link" data-route="anggaran-pengeluaran">
+                  Input Anggaran Pengeluaran
+                </a>
+              </li>
+              <li>
+                <a href="#pengajuan-anggaran" class="submenu-link" data-route="pengajuan-anggaran">
+                  Pengajuan Anggaran
+                </a>
+              </li>
+              <li>
+                <a href="#kontrol-anggaran" class="submenu-link" data-route="kontrol-anggaran">
+                  Kontrol Anggaran
+                </a>
+              </li>
+            </ul>
+          </li>
+
+          <!-- Jurnal Transaksi -->
+          <li class="nav-item has-submenu">
+            <button type="button" class="nav-link submenu-toggle" aria-expanded="false">
+              <span class="nav-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="16" y1="13" x2="8" y2="13" />
+                  <line x1="16" y1="17" x2="8" y2="17" />
+                </svg>
+              </span>
+              <span class="nav-text">Jurnal Transaksi</span>
+              <span class="submenu-arrow">&#9662;</span>
+            </button>
+            <ul class="submenu-list">
+              <li>
+                <a href="#jurnal-kas-masuk" class="submenu-link" data-route="jurnal-kas-masuk">Jurnal Kas Masuk</a>
+              </li>
+              <li>
+                <a href="#jurnal-kas-keluar" class="submenu-link" data-route="jurnal-kas-keluar">Jurnal Kas Keluar</a>
+              </li>
+              <li>
+                <a href="#jurnal-bank" class="submenu-link" data-route="jurnal-bank">Jurnal Bank</a>
+              </li>
+              <li data-role="SUPERADMIN">
+                <a href="#mutasi-kas-bank" class="submenu-link" data-route="mutasi-kas-bank">Mutasi Kas &amp; Bank</a>
+              </li>
+            </ul>
+          </li>
+
+          <!-- Aktiva Tetap -->
+          <li class="nav-item">
+            <a href="#aktiva" class="nav-link" data-route="aktiva">
+              <span class="nav-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+                  <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                </svg>
+              </span>
+              <span class="nav-text">Aktiva Tetap</span>
+            </a>
+          </li>
+
+          <!-- Laporan Keuangan -->
+          <li class="nav-item has-submenu">
+            <button type="button" class="nav-link submenu-toggle" aria-expanded="false">
+              <span class="nav-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21.21 15.89A10 10 0 1 1 8 2.83" />
+                  <path d="M22 12A10 10 0 0 0 12 2v10z" />
+                </svg>
+              </span>
+              <span class="nav-text">Laporan Keuangan</span>
+              <span class="submenu-arrow">&#9662;</span>
+            </button>
+            <ul class="submenu-list">
+              <li>
+                <a href="#laporan-harian" class="submenu-link" data-route="laporan-harian">Laporan Harian Kas &amp; Bank</a>
+              </li>
+              <li>
+                <a href="#laporan-realisasi" class="submenu-link" data-route="laporan-realisasi">Laporan Realisasi Anggaran</a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span>SIMKEU YSAIC v1.1</span>
+      </div>
+    </aside>
+
+    <!-- KONTEN UTAMA -->
+    <div class="main-wrapper">
+      <!-- HEADER INFO USER & UNIT AKTIF -->
+      <header id="app-header" class="app-header">
+        <div class="header-left">
+          <button id="btn-toggle-sidebar" class="btn-menu-toggle" aria-label="Buka menu navigasi">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+          <div>
+            <h2 id="page-title" class="page-title">Dashboard</h2>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <div class="unit-pill" title="Unit Aktif">
+            <span class="unit-code" id="header-unit-code">-</span>
+            <span class="unit-name" id="header-unit-name">Memuat unit...</span>
+          </div>
+
+          <div class="user-profile">
+            <div class="user-avatar" id="header-user-avatar">A</div>
+            <div class="user-meta">
+              <div class="user-name" id="header-user-name">Pengguna</div>
+              <div class="user-role" id="header-user-role">-</div>
+            </div>
+          </div>
+
+          <button id="btn-logout" class="btn btn-outline-danger btn-sm" title="Keluar dari aplikasi">
+            Keluar
+          </button>
+        </div>
+      </header>
+
+      <!-- KONTAINER KONTEN UTAMA -->
+      <main id="main-content" class="main-content">
+        <!-- Konten modul akan dirender secara dinamis di sini -->
+      </main>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL GLOBAL                                                          -->
+  <!-- ===================================================================== -->
+  <div id="global-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="modal-title" class="modal-title">Judul Modal</h3>
+        <button type="button" id="btn-close-modal" class="modal-close" aria-label="Tutup modal">&times;</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-footer" class="modal-footer hidden"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- INDIKATOR LOADING GLOBAL                                              -->
+  <!-- ===================================================================== -->
+  <div id="global-loader" class="loader-overlay hidden" aria-live="polite" aria-busy="true">
+    <div class="loader-box">
+      <div class="spinner"></div>
+      <p id="loader-text">Memproses data...</p>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TOAST NOTIFIKASI                                                      -->
+  <!-- ===================================================================== -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- ===================================================================== -->
+  <!-- SCRIPTS                                                               -->
+  <!-- ===================================================================== -->
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+</body>
+</html>
